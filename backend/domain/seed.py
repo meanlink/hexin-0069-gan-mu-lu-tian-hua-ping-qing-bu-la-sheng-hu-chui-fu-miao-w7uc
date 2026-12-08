@@ -1,3 +1,4 @@
+from domain.shift_seed import seed_shift_batch
 from domain.training import examples
 
 
@@ -11,3 +12,4 @@ def seed(conn):
             """INSERT INTO sag_examples(ref,span_cm,fabric_g,droop_mm) VALUES (%s,%s,%s,%s)
                ON CONFLICT (ref) DO NOTHING""", list(examples()),
         )
+    seed_shift_batch(conn)
